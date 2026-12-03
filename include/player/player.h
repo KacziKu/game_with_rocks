@@ -4,29 +4,16 @@
 
 class Player {
     public:
-        struct Body {
-            Vector2 size;
-            Color color;
-        };
-
         Player();
-        Player(Vector2 position, struct Body body);
+        Player(Vector2 position, Vector2 body);
         
         void setPosition(Vector2 position);
-        void setBody(Body body);
-        Vector2 getPosition();
-        Body getBody();
-        void display();
+        void setBodySize(Vector2 body);
+        Vector2 getPosition() const;
+        Vector2 getBodySize() const;
 
     private:
         Vector2 _position = {screenWidth/2, screenHeight/2};
-        Body _body {
-            {40, 64},
-            VIOLET
-        };
-};
+        Vector2 _bodySize = {40, 64};
 
-class PlayerView {
-    public:
-        
 };

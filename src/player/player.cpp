@@ -5,31 +5,27 @@ Player::Player() {
     
 }
 
-Player::Player(Vector2 position, Body body) {
+Player::Player(Vector2 position, Vector2 bodySize) {
     this->_position = position;
-    this->_body = body;
+    this->_bodySize = bodySize;
 }
 
 void Player::setPosition(Vector2 position) {
     this->_position = position;
 }
 
-void Player::setBody(Body body) {
-    this->_body = body;
+void Player::setBodySize(Vector2 body) {
+    this->_bodySize = body;
 }
 
-Vector2 Player::getPosition() {
+Vector2 Player::getPosition() const{
     return this->_position;
 }
 
-Player::Body Player::getBody() {
-    return this->_body;
+Vector2 Player::getBodySize() const{
+    return this->_bodySize;
 }
 
-void Player::display() {
-    Vector2 positionTranslate = {this->_position.x - this->_body.size.x/2.0f,
-                                this->_position.y - this->_body.size.y};
-    DrawRectangleV(positionTranslate, this->_body.size, this->_body.color);
-}
+
 
 

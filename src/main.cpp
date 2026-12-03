@@ -1,8 +1,10 @@
 #include "raylib.h"
-#include "player/player.h"
+#include "player/playerView.h"
+#include "player/playerView.h"
 
 int main() {
     Player player = Player();
+    PlayerView playerView = PlayerView();
 
     InitWindow(screenWidth, screenHeight, title);
     SetTargetFPS(targetFPS);
@@ -10,7 +12,7 @@ int main() {
     while (!WindowShouldClose()) {
         BeginDrawing();
         ClearBackground(RAYWHITE);
-        player.display();
+        playerView.draw(player);
         EndDrawing();
     }
     CloseWindow();

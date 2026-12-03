@@ -8,7 +8,9 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_executable(
     game 
     src/main.cpp
+    
     src/player/player.cpp
+    src/player/playerView.cpp
 )
 
 target_include_directories(game PRIVATE
