@@ -11,6 +11,7 @@ add_executable(
     
     src/player/player.cpp
     src/player/playerView.cpp
+    src/player/playerControler.cpp
 )
 
 target_include_directories(game PRIVATE
