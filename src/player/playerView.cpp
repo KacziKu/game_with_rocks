@@ -17,8 +17,8 @@ void PlayerView::setColor(Color color) {
 
 void PlayerView::draw(const Player &player) {
     Vector2 position = player.getPosition();
-    Vector2 bodySize = player.getBodySize();
-    Vector2 positionTranslate = {position.x - bodySize.x/2.0f,
-                                position.y - bodySize.y};
-    DrawRectangleV(positionTranslate, bodySize, _color);
+    Vector2 hitBox = player.getHitBox();
+    Vector2 positionTranslate = {position.x - hitBox.x/2.0f,
+                                position.y - hitBox.y};
+    DrawRectangleV(positionTranslate, hitBox, _color);
 }

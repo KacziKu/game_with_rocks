@@ -2,29 +2,28 @@
 #include "player/player.h"
 #include <cmath>
 
-Player::Player() {
-    
-}
+Player::Player() {}
 
-Player::Player(Vector2 position, Vector2 bodySize) {
-    this->_position = position;
-    this->_bodySize = bodySize;
-}
+Player::Player(Vector2 position, Vector2 hitBox, Vector2 moveDirection, float speed) 
+    :_position(position),
+     _hitBox(hitBox),
+     _moveDirection(moveDirection),
+     _speed(speed) {}
 
 void Player::setPosition(Vector2 position) {
     this->_position = position;
-}
-
-void Player::setBodySize(Vector2 body) {
-    this->_bodySize = body;
 }
 
 Vector2 Player::getPosition() const{
     return this->_position;
 }
 
-Vector2 Player::getBodySize() const{
-    return this->_bodySize;
+void Player::setHitBox(Vector2 hitBox) {
+    this->_hitBox = hitBox;
+}
+
+Vector2 Player::getHitBox() const{
+    return this->_hitBox;
 }
 
 void Player::setMoveDirection(Vector2 moveDirection) {
