@@ -7,6 +7,6 @@ class PlayerControler {
     public:
         PlayerControler();
 
-        void moveDirection(Player &player);
+        void getMoveDirection(Player &player);
 
 };

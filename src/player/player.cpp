@@ -2,28 +2,16 @@
 #include "player/player.h"
 #include <cmath>
 
-Player::Player() {}
-
-Player::Player(Vector2 position, Vector2 hitBox, Vector2 moveDirection, float speed) 
-    :_position(position),
-     _hitBox(hitBox),
-     _moveDirection(moveDirection),
-     _speed(speed) {}
-
-void Player::setPosition(Vector2 position) {
-    this->_position = position;
+Player::Player() {
+    _position = {screenWidth/2, screenHeight/2};
+    _hitBox = {32, 64};
 }
 
-Vector2 Player::getPosition() const{
-    return this->_position;
-}
-
-void Player::setHitBox(Vector2 hitBox) {
-    this->_hitBox = hitBox;
-}
-
-Vector2 Player::getHitBox() const{
-    return this->_hitBox;
+Player::Player(Vector2 position, Vector2 hitBox, Vector2 moveDirection, float speed) {
+    _position = position;
+    _hitBox = hitBox;
+    _moveDirection = moveDirection;
+    _speed = speed;
 }
 
 void Player::setMoveDirection(Vector2 moveDirection) {

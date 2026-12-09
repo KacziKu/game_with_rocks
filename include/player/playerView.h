@@ -1,18 +1,12 @@
 #pragma once
 
 #include "raylib.h"
-#include "player/player.h"
+#include "entity/entity.h"
+#include "entity/entityView.h"
 
-class PlayerView {
+class PlayerView : public EntityView {
     public:
         PlayerView();
         PlayerView(Color color);
-
-        Color getColor() const;
-        void setColor(Color color);
-        void draw(const Player &player);
-
-    private:
-        Color _color = VIOLET;
 };
 

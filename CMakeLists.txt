@@ -8,13 +8,16 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_executable(
     game 
     src/main.cpp
+
+    src/entity/entity.cpp
+    src/entity/entityView.cpp
     
     src/player/player.cpp
     src/player/playerView.cpp
     src/player/playerControler.cpp
     
-    src/objects/objects.cpp
-    src/objects/objectsView.cpp
+    src/objects/rock/rock.cpp
+    src/objects/rock/rockView.cpp
 )
 
 target_include_directories(game PRIVATE

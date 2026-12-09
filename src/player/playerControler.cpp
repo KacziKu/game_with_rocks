@@ -2,7 +2,7 @@
 
 PlayerControler::PlayerControler() {}
 
-void PlayerControler::moveDirection(Player &player) {
+void PlayerControler::getMoveDirection(Player &player) {
     Vector2 moveDirection = {0, 0};
     if (IsKeyDown(KEY_RIGHT)) moveDirection.x += 1;
     if (IsKeyDown(KEY_LEFT)) moveDirection.x -= 1;

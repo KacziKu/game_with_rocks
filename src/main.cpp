@@ -2,29 +2,31 @@
 #include "player/playerView.h"
 #include "player/playerView.h"
 #include "player/playerControler.h"
-#include "objects/objects.h"
-#include "objects/objectsView.h"
+#include "objects/rock/rock.h"
+#include "objects/rock/rockView.h"
+
 
 int main() {
     Player player = Player();
     PlayerView playerView = PlayerView();
     PlayerControler playerControler = PlayerControler();
 
-    Objects rock = Objects({250, 250}, {32, 32});
-    ObjectsView rockView = ObjectsView();
+    Rock rock = Rock();
+    RockView rockView = RockView();
 
     InitWindow(screenWidth, screenHeight, title);
     SetTargetFPS(targetFPS);
 
     while (!WindowShouldClose()) {
 
-        playerControler.moveDirection(player);
+        playerControler.getMoveDirection(player);
         player.move();
 
         BeginDrawing();
         ClearBackground(RAYWHITE);
         playerView.draw(player);
         rockView.draw(rock);
+
         EndDrawing();
     }
     CloseWindow();
