@@ -2,8 +2,7 @@
 #include "player/playerView.h"
 #include "player/playerView.h"
 #include "player/playerControler.h"
-#include "objects/rock/rock.h"
-#include "objects/rock/rockView.h"
+#include "gameWorld.h"
 
 
 int main() {
@@ -11,8 +10,13 @@ int main() {
     PlayerView playerView = PlayerView();
     PlayerControler playerControler = PlayerControler();
 
-    Rock rock = Rock();
-    RockView rockView = RockView();
+    GameWorld world = GameWorld();
+    world.addRock({250, 250}, {32, 32});
+    world.addRock({350, 350}, {32, 32});
+    world.addRock({450, 450}, {32, 32});
+    world.addRock({150, 150}, {32, 32});
+    world.addRock({50, 50}, {32, 32});
+
 
     InitWindow(screenWidth, screenHeight, title);
     SetTargetFPS(targetFPS);
@@ -25,7 +29,7 @@ int main() {
         BeginDrawing();
         ClearBackground(RAYWHITE);
         playerView.draw(player);
-        rockView.draw(rock);
+        world.draw();
 
         EndDrawing();
     }

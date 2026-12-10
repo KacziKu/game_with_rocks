@@ -18,6 +18,8 @@ add_executable(
     
     src/objects/rock/rock.cpp
     src/objects/rock/rockView.cpp
+
+    src/gameWorld.cpp
 )
 
 target_include_directories(game PRIVATE
