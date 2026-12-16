@@ -11,8 +11,9 @@ class GameWorld {
         void addRock(Vector2 position, Vector2 hitBox);
         void removeRock();
         void draw();
+        const std::vector<Rock> &getRocks() const;
 
     private:
-        std::vector<Rock> rocks;
         RockView rockView = RockView();
+        std::vector<Rock> rocks;
 };

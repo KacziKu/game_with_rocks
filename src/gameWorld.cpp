@@ -14,3 +14,7 @@ void GameWorld::draw() {
         rockView.draw(rock);
     }
 }
+
+const std::vector<Rock> &GameWorld::getRocks() const {
+    return rocks;
+}

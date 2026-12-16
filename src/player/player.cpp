@@ -1,5 +1,6 @@
 #include "raylib.h"
 #include "player/player.h"
+#include "collision.h"
 #include <cmath>
 
 Player::Player() {
@@ -32,9 +33,11 @@ int Player::getSpeed() const {
 
 void Player::move() {
     float speed = _speed;
+    Collision collision = Collision();
+
     if(_moveDirection.x != 0 && _moveDirection.y != 0) {
         speed = speed/sqrt(2);
     }
-    _position.x += _moveDirection.x * GetFrameTime() * speed;
-    _position.y += _moveDirection.y * GetFrameTime() * speed;
+        _position.x += _moveDirection.x * GetFrameTime() * speed;
+        _position.y += _moveDirection.y * GetFrameTime() * speed;  
 }

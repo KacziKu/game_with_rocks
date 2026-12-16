@@ -1,8 +1,10 @@
 #include "raylib.h"
+#include <iostream>
 #include "player/playerView.h"
 #include "player/playerView.h"
 #include "player/playerControler.h"
 #include "gameWorld.h"
+#include "collision.h"
 
 
 int main() {
@@ -11,6 +13,7 @@ int main() {
     PlayerControler playerControler = PlayerControler();
 
     GameWorld world = GameWorld();
+    Collision collision = Collision();
     world.addRock({250, 250}, {32, 32});
     world.addRock({350, 350}, {32, 32});
     world.addRock({450, 450}, {32, 32});
@@ -24,6 +27,9 @@ int main() {
     while (!WindowShouldClose()) {
 
         playerControler.getMoveDirection(player);
+        collision.isCollision(player, world);
+        bool isCollision = collision.getCollision();
+        std::cout << "kolizja:" << isCollision << std::endl;
         player.move();
 
         BeginDrawing();
