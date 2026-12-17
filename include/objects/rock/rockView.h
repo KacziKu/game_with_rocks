@@ -1,9 +1,10 @@
 #pragma once
 
 #include "entity/entityView.h"
+#include "rock.h"
 
 class RockView : public EntityView {
     public:
-        RockView();
-        RockView(Color color);
+        RockView(Rock rock);
+        RockView(Rock rock, Color color);
 };

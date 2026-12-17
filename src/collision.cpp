@@ -2,31 +2,40 @@
 
 Collision::Collision() {}
 
-bool Collision::getCollision() {
+bool Collision::collisionDetected() {
     return _collision;
 }
 
-void Collision::setColliosn(bool collision) {
-    _collision = collision;
-}
+void Collision::isCollision(GameWorld game) {
+    // bool collision = false;
+    // _collisionObjects.clear();
+    
+    // Vector2 positionPlayer = entity.getPosition();
+    // Vector2 hitBoxPlayer = entity.getHitBox();
 
-void Collision::isCollision(Entity entity, GameWorld game) {
-    bool collision = false;
-    Vector2 positionPlayer = entity.getPosition();
-    Vector2 hitBoxPlayer = entity.getHitBox();
+    // float playerBoundaryLeft = positionPlayer.x - hitBoxPlayer.x/2.0f;
+    // float playerBoundaryRight = positionPlayer.x + hitBoxPlayer.x/2.0f;
+    // float playerBoundaryUp = positionPlayer.y - hitBoxPlayer.y;
+    // float playerBoundaryDown = positionPlayer.y;
 
-    std::vector<Rock> rocks = game.getRocks();
-    for(Rock r : rocks) {
+    // std::vector<Rock> rocks = game.getRocks();
+    // for(Rock r : rocks) {
 
-        Vector2 positionRock = r.getPosition();
-        Vector2 hitBoxRock = r.getHitBox();
+    //     Vector2 positionRock = r.getPosition();
+    //     Vector2 hitBoxRock = r.getHitBox();
 
-        if(positionPlayer.x + hitBoxPlayer.x/2.0f > positionRock.x - hitBoxRock.x/2.0f &&
-           positionPlayer.x - hitBoxPlayer.x/2.0f < positionRock.x + hitBoxRock.x/2.0f &&
-           positionPlayer.y > positionRock.y - hitBoxRock.y &&
-           positionPlayer.y - hitBoxPlayer.y < positionRock.y) {
-                collision = true;
-        }
-        _collision = collision;
-    }
+    //     float rockBoundaryLeft = positionRock.x - hitBoxRock.x/2.0f;
+    //     float rockBoundaryRight = positionRock.x + hitBoxRock.x/2.0f;
+    //     float rockBoundaryUp = positionRock.y - hitBoxRock.y;
+    //     float rockBoundaryDown = positionRock.y;
+
+    //     if(playerBoundaryRight >= rockBoundaryLeft &&
+    //        playerBoundaryLeft <= rockBoundaryRight &&
+    //        playerBoundaryUp <= rockBoundaryDown &&
+    //        playerBoundaryDown >= rockBoundaryUp) {
+    //             _collisionObjects.push_back(&r);
+    //             collision = true;
+    //     }
+    //     _collision = collision;
+    // }
 }

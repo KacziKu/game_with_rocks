@@ -19,7 +19,9 @@ add_executable(
     src/objects/rock/rock.cpp
     src/objects/rock/rockView.cpp
 
-    src/gameWorld.cpp
+    src/world/gameWorld.cpp
+    src/world/worldGenerator.cpp
+    
     src/collision.cpp
 )
 

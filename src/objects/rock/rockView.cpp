@@ -1,9 +1,10 @@
+#include <iostream>
 #include "objects/rock/rockView.h"
+#include "entity/entityView.h"
 
-RockView::RockView() {
-    _color = BLACK;
+RockView::RockView(Rock rock) : EntityView::EntityView(rock) {
+    std::cout << "RockView (default): id " << rock.getId() << "\n";
+    _color = GRAY;
 }
 
-RockView::RockView(Color color) {
-    _color = color;
-}
+RockView::RockView(Rock rock, Color color) : EntityView::EntityView(rock, color) {}

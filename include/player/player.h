@@ -6,7 +6,11 @@
 class Player : public Entity {
     public:
         Player();
-        Player(Vector2 position, Vector2 hitBox, Vector2 moveDirection, float speed);
+        Player(
+            Vector2 position, 
+            Vector2 hitBox, 
+            Vector2 moveDirection, 
+            float speed);
         
         void setMoveDirection(Vector2 moveDirection);
         Vector2 getMoveDirection() const;

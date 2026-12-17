@@ -1,10 +1,8 @@
 #include "player/playerView.h"
 #include "player/player.h"
 
-PlayerView::PlayerView() {
+PlayerView::PlayerView(Player player) : EntityView::EntityView(player) {
     _color = VIOLET;
 }
 
-PlayerView::PlayerView(Color color) {
-    _color = color;
-}
+PlayerView::PlayerView(Player player, Color color) : EntityView::EntityView(player, color) {}

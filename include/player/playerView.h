@@ -1,12 +1,12 @@
 #pragma once
 
 #include "raylib.h"
-#include "entity/entity.h"
 #include "entity/entityView.h"
+#include "player/player.h"
 
 class PlayerView : public EntityView {
     public:
-        PlayerView();
-        PlayerView(Color color);
+        PlayerView(Player player);
+        PlayerView(Player player, Color color);
 };
 

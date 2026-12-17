@@ -1,16 +1,19 @@
 #pragma once
+#include "raylib.h"
+#include <vector>
 #include "entity/entity.h"
-#include "gameWorld.h"
+#include "world/gameWorld.h"
 
 class Collision {
     public:
         Collision();
 
-        bool getCollision();
-        void setColliosn(bool collision);
-        void isCollision(Entity entity, GameWorld game);
+        bool collisionDetected();
+        void isCollision(GameWorld game);
 
     private:
         bool _collision = false;
+        std::vector<Entity*> _collisionObjects;
+
 
 };

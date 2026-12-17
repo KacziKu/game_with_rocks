@@ -1,16 +1,22 @@
+#include <iostream>
 #include "raylib.h"
 #include "player/player.h"
 #include "collision.h"
 #include <cmath>
 
-Player::Player() {
+Player::Player() : Entity::Entity() {
+    std::cout << "Player: id" << _id << "\n";
     _position = {screenWidth/2, screenHeight/2};
     _hitBox = {32, 64};
 }
 
-Player::Player(Vector2 position, Vector2 hitBox, Vector2 moveDirection, float speed) {
-    _position = position;
-    _hitBox = hitBox;
+Player::Player(
+    Vector2 position, 
+    Vector2 hitBox, 
+    Vector2 moveDirection, 
+    float speed
+) : Entity::Entity(position, hitBox) {
+    std::cout << "Player: id" << _id << "\n";
     _moveDirection = moveDirection;
     _speed = speed;
 }
@@ -33,7 +39,7 @@ int Player::getSpeed() const {
 
 void Player::move() {
     float speed = _speed;
-    Collision collision = Collision();
+    Collision collision;
 
     if(_moveDirection.x != 0 && _moveDirection.y != 0) {
         speed = speed/sqrt(2);
