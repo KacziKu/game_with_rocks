@@ -3,6 +3,9 @@
 
 class WorldGenerator {
     public:
-        WorldGenerator();
-        void generate(GameWorld &world);
+        WorldGenerator(GameWorld *world);
+        void generate();
+
+    private:
+        GameWorld *_world;
 };

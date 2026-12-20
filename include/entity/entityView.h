@@ -4,16 +4,18 @@
 
 class EntityView {
     public:
-        EntityView(Entity entity);
-        EntityView(Entity entity, Color color);
+        EntityView(Entity *entity);
+        EntityView(Entity *entity, Color color);
+        virtual ~EntityView() = default;
 
-        void draw();
-        Color getColor() const;
-        void setColor(Color color);
+        virtual void draw();
+        virtual Color getColor() const;
+        virtual void setColor(Color color);
 
-        Entity getEntity();
+        virtual Entity *getEntity();
 
     protected:
-        Color _color = BLACK;
-        Entity *_entity = nullptr;
+        Entity *_entity;
+        Color _color;
+        
 };

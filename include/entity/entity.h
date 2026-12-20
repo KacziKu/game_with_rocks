@@ -6,6 +6,7 @@ class Entity {
     public:
         Entity();
         Entity(Vector2 position, Vector2 hitBox);
+        virtual ~Entity() = default;
 
         void setPosition(Vector2 position);
         Vector2 getPosition() const;

@@ -9,8 +9,8 @@
 
 int main() {
     GameWorld world = GameWorld();
-    WorldGenerator worldGenerator;
-    worldGenerator.generate(world);
+    WorldGenerator worldGenerator = WorldGenerator(&world);
+    worldGenerator.generate();
     
     // Player player = Player();
     // PlayerControler playerControler = PlayerControler(player);

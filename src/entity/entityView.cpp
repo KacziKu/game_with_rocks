@@ -1,13 +1,14 @@
 #include <iostream>
 #include "entity/entityView.h"
 
-EntityView::EntityView(Entity entity) {
-    std::cout << "EntityView (default): id " << entity.getId() << "\n";
-    _entity = &entity;
+EntityView::EntityView(Entity *entity) {
+    _entity = entity;
+    _color = BLACK;
+    std::cout << "EntityView" << "\n";
 }
 
-EntityView::EntityView(Entity entity, Color color) {
-    _entity = &entity;
+EntityView::EntityView(Entity *entity, Color color) {
+    _entity = entity;
     _color = color;
 }
 
@@ -27,6 +28,6 @@ void EntityView::draw() {
     DrawRectangleV(positionTranslate, hitBox, _color);
 }
 
-Entity EntityView::getEntity() {
-    return *_entity;
+Entity *EntityView::getEntity() {
+    return _entity;
 }

@@ -1,17 +1,28 @@
 #include <iostream>
 #include "world/worldGenerator.h"
 #include "objects/rock/rock.h"
+#include "objects/rock/rockView.h"
 
-WorldGenerator::WorldGenerator() {}
 
-void WorldGenerator::generate(GameWorld &world) {
-    Rock r1 = Rock({350, 350}, {32, 32});
-    Rock r2 = Rock({450, 450}, {32, 32});
-    Rock r3 = Rock({150, 150}, {32, 32});
-    Rock r4 = Rock({50, 50}, {32, 32});
-    std::cout << "Assign to world\n";
-    world.addObject(r1);
-    world.addObject(r2);
-    world.addObject(r3);
-    world.addObject(r4);
+WorldGenerator::WorldGenerator(GameWorld *world) {
+    _world = world;
+}
+
+void WorldGenerator::generate() {
+    auto r1 = std::make_unique<Rock>(Vector2{350, 350}, Vector2{32,32});
+    auto view1 = std::make_unique<RockView>(r1.get());
+
+    auto r2 = std::make_unique<Rock>(Vector2{450, 450}, Vector2{32,32});
+    auto view2 = std::make_unique<RockView>(r2.get());
+
+    auto r3 = std::make_unique<Rock>(Vector2{250, 250}, Vector2{32,32});
+    auto view3 = std::make_unique<RockView>(r3.get());
+
+    auto r4 = std::make_unique<Rock>(Vector2{50, 50}, Vector2{32,32});
+    auto view4 = std::make_unique<RockView>(r4.get());
+
+    _world->addObject(std::move(r1), std::move(view1));
+    _world->addObject(std::move(r2), std::move(view2));
+    _world->addObject(std::move(r3), std::move(view3));
+    _world->addObject(std::move(r4), std::move(view4));
 }
