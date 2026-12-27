@@ -1,16 +1,18 @@
 #include "collision.h"
 
-Collision::Collision() {}
+Collision::Collision(GameWorld *game) {
+    _game = game;
+}
 
 bool Collision::collisionDetected() {
     return _collision;
 }
 
-void Collision::isCollision(GameWorld game) {
+void Collision::isCollision() {
     // bool collision = false;
     // _collisionObjects.clear();
     
-    // Vector2 positionPlayer = entity.getPosition();
+    // Vector2 positionPlayer = _player->getPosition();
     // Vector2 hitBoxPlayer = entity.getHitBox();
 
     // float playerBoundaryLeft = positionPlayer.x - hitBoxPlayer.x/2.0f;

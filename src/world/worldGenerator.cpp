@@ -1,4 +1,5 @@
 #include <iostream>
+#include <vector>
 #include "world/worldGenerator.h"
 #include "objects/rock/rock.h"
 #include "objects/rock/rockView.h"
@@ -25,4 +26,20 @@ void WorldGenerator::generate() {
     _world->addObject(std::move(r2), std::move(view2));
     _world->addObject(std::move(r3), std::move(view3));
     _world->addObject(std::move(r4), std::move(view4));
+}
+
+void WorldGenerator::gameUpdate() {
+    const std::vector<Object> &objects = _world->getObjects();
+    for(int i = 0; i < objects.size(); i++) {
+        std::cout << objects[i].object->getId() << "\n";
+    }
+
+    if(IsKeyPressed(KEY_R)) {
+        if(!objects.empty()) {
+            _world->removeObject(objects[0].object.get());
+        }
+    }
+        for(int i = 0; i < objects.size(); i++) {
+        std::cout << objects[i].object->getId() << "\n";
+    }
 }

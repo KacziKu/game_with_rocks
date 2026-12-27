@@ -8,5 +8,7 @@ class PlayerView : public EntityView {
     public:
         PlayerView(Player *player);
         PlayerView(Player *player, Color color);
+
+        void draw() override;
 };
 

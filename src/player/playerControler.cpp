@@ -1,6 +1,6 @@
 #include "player/playerControler.h"
 
-PlayerControler::PlayerControler(Player player) {
+PlayerControler::PlayerControler(Player *player) {
     _player = player;
 }
 
@@ -10,5 +10,5 @@ void PlayerControler::getMoveDirection() {
     if (IsKeyDown(KEY_LEFT)) moveDirection.x -= 1;
     if (IsKeyDown(KEY_UP)) moveDirection.y -= 1;
     if (IsKeyDown(KEY_DOWN)) moveDirection.y += 1;
-    _player.setMoveDirection(moveDirection);
+    _player->setMoveDirection(moveDirection);
 }

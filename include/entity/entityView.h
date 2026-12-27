@@ -9,10 +9,10 @@ class EntityView {
         virtual ~EntityView() = default;
 
         virtual void draw();
-        virtual Color getColor() const;
-        virtual void setColor(Color color);
+        Color getColor() const;
+        void setColor(Color color);
 
-        virtual Entity *getEntity();
+        Entity *getEntity();
 
     protected:
         Entity *_entity;

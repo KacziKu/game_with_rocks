@@ -9,7 +9,4 @@ class RockView : public EntityView {
         RockView(Rock *rock, Color color);
 
         void draw() override;
-        Color getColor() const override;
-        void setColor(Color color) override;
-        Entity *getEntity() override;
 };

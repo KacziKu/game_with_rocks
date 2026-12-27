@@ -6,14 +6,13 @@
 
 class Collision {
     public:
-        Collision();
+        Collision(GameWorld *game);
 
         bool collisionDetected();
-        void isCollision(GameWorld game);
+        void isCollision();
 
     private:
         bool _collision = false;
+        GameWorld *_game;
         std::vector<Entity*> _collisionObjects;
-
-
 };

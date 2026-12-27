@@ -16,15 +16,3 @@ void RockView::draw() {
                                 position.y - hitBox.y};
     DrawRectangleV(positionTranslate, hitBox, _color);
 }
-
-Color RockView::getColor() const {
-    return _color;
-}
-        
-void RockView::setColor(Color color) {
-    _color = color;
-}
-
-Entity *RockView::getEntity() {
-    return _entity;
-}

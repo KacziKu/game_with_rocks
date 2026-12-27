@@ -8,26 +8,28 @@
 
 
 int main() {
-    GameWorld world = GameWorld();
+    Player player = Player();
+    GameWorld world = GameWorld(&player);
     WorldGenerator worldGenerator = WorldGenerator(&world);
     worldGenerator.generate();
     
-    // Player player = Player();
-    // PlayerControler playerControler = PlayerControler(player);
-    // world.addObject(player);
+    PlayerView playerView = PlayerView(&player);
+    PlayerControler playerControler = PlayerControler(&player);
     
 
     InitWindow(screenWidth, screenHeight, title);
-    // SetTargetFPS(targetFPS);
-    SetTargetFPS(1);
+    SetTargetFPS(targetFPS);
 
     while (!WindowShouldClose()) {
-        // playerControler.getMoveDirection();
-        // player.move();
+        playerControler.getMoveDirection();
+        player.move();
+
+        worldGenerator.gameUpdate();
 
         BeginDrawing();
         ClearBackground(RAYWHITE);
         world.draw();
+        playerView.draw();
 
         EndDrawing();
     }

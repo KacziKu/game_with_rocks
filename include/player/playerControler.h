@@ -5,10 +5,10 @@
 
 class PlayerControler {
     public:
-        PlayerControler(Player player);
+        PlayerControler(Player *player);
         void getMoveDirection();
     
     private:
-        Player _player;
+        Player *_player;
 
 };

@@ -5,7 +5,8 @@
 #include <iostream>
 #include <memory>
 
-GameWorld::GameWorld() {
+GameWorld::GameWorld(Player *player) {
+    _player = player;
     std::cout << "create GameWorld" << "\n";
 }
 
@@ -13,16 +14,14 @@ void GameWorld::addObject(std::unique_ptr<Entity> entity, std::unique_ptr<Entity
     _objects.push_back({std::move(entity), std::move(view)});
 }
 
-void GameWorld::removeObject(Entity entity) {
-    // std::vector<Entity>::iterator it;
-    // std::vector<EntityView>::iterator itV;
-    // for(it = _objects.begin(), itV = _views.begin(); it != _objects.end(); it++, itV++) {
-    //     if(it->getId() == entity.getId()) {
-    //         _objects.erase(it);
-    //         _views.erase(itV);
-    //         return;
-    //     }
-    // }
+void GameWorld::removeObject(Entity *entity) {
+    std::vector<Object>::iterator it;
+    for(it = _objects.begin(); it != _objects.end(); it++) {
+        if(it->object->getId() == entity->getId()) {
+            _objects.erase(it);
+            return;
+        }
+    }
 }
 
 void GameWorld::draw() {
@@ -31,7 +30,9 @@ void GameWorld::draw() {
     }
 }
 
-const std::vector<Entity> GameWorld::getObjects() const {
-
+const std::vector<Object> &GameWorld::getObjects() const {
+    return _objects;
 }
+
+
 
