@@ -11,13 +11,8 @@ Player::Player() : Entity::Entity() {
 
 Player::Player(
     Vector2 position, 
-    Vector2 hitBox, 
-    Vector2 moveDirection, 
-    float speed
-) : Entity::Entity(position, hitBox) {
-    _moveDirection = moveDirection;
-    _speed = speed;
-}
+    Vector2 hitBox
+) : Entity::Entity(position, hitBox) {}
 
 void Player::setMoveDirection(Vector2 moveDirection) {
     _moveDirection = moveDirection;

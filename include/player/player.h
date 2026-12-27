@@ -8,9 +8,8 @@ class Player : public Entity {
         Player();
         Player(
             Vector2 position, 
-            Vector2 hitBox, 
-            Vector2 moveDirection, 
-            float speed);
+            Vector2 hitBox);
+        ~Player() = default;
         
         void setMoveDirection(Vector2 moveDirection);
         Vector2 getMoveDirection() const;

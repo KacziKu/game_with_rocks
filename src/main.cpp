@@ -8,13 +8,12 @@
 
 
 int main() {
-    Player player = Player();
-    GameWorld world = GameWorld(&player);
+    GameWorld world = GameWorld();
     WorldGenerator worldGenerator = WorldGenerator(&world);
     worldGenerator.generate();
+    world.setPlayer();
     
-    PlayerView playerView = PlayerView(&player);
-    PlayerControler playerControler = PlayerControler(&player);
+    PlayerControler playerControler = PlayerControler(world.getPlayer());
     
 
     InitWindow(screenWidth, screenHeight, title);
@@ -22,14 +21,13 @@ int main() {
 
     while (!WindowShouldClose()) {
         playerControler.getMoveDirection();
-        player.move();
+        world.playerUpdate();
 
         worldGenerator.gameUpdate();
 
         BeginDrawing();
         ClearBackground(RAYWHITE);
         world.draw();
-        playerView.draw();
 
         EndDrawing();
     }

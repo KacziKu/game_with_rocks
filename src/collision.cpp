@@ -9,8 +9,10 @@ bool Collision::collisionDetected() {
 }
 
 void Collision::isCollision() {
-    // bool collision = false;
-    // _collisionObjects.clear();
+    bool collision = false;
+    _collisionObjects.clear();
+
+    // Entity *player = _game->getPlayer();
     
     // Vector2 positionPlayer = _player->getPosition();
     // Vector2 hitBoxPlayer = entity.getHitBox();

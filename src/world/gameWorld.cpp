@@ -1,12 +1,12 @@
 #include "world/gameWorld.h"
 #include "objects/rock/rockView.h"
+#include "window.h"
 #include <set>
 #include <map>
 #include <iostream>
 #include <memory>
 
-GameWorld::GameWorld(Player *player) {
-    _player = player;
+GameWorld::GameWorld() {
     std::cout << "create GameWorld" << "\n";
 }
 
@@ -24,15 +24,28 @@ void GameWorld::removeObject(Entity *entity) {
     }
 }
 
-void GameWorld::draw() {
-    for(auto &object : _objects) {
-        object.view->draw();
-    }
-}
-
 const std::vector<Object> &GameWorld::getObjects() const {
     return _objects;
 }
 
+Player *GameWorld::getPlayer() const {
+    return _player.get();
+}
+
+void GameWorld::setPlayer() {
+    _player = std::make_unique<Player>(Vector2{screenWidth/2, screenHeight/2}, Vector2{32,64});
+    _playerView = std::make_unique<PlayerView>(_player.get());
+}
+
+void GameWorld::draw() {
+    for(auto &object : _objects) {
+        object.view->draw();
+    }
+    _playerView->draw();
+}
+
+void GameWorld::playerUpdate() {
+    _player->move();
+}
 
 
